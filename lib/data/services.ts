@@ -1,4 +1,8 @@
-import type { Service } from "@/types";
+import type { Service, ImageAsset } from "@/types";
+
+function img(url: string, alt = ""): ImageAsset {
+  return { url, alt, width: 800, height: 800 };
+}
 
 export const services: Service[] = [
   {
@@ -8,7 +12,7 @@ export const services: Service[] = [
       "A guided 3-day trail through misty rainforest, river crossings, and scenic ridgelines in the Western Ghats. All meals and camp setup included.",
     difficulty: "intermediate",
     duration: "3 days / 2 nights",
-    images: ["/images/services/western-ghats-3day-trek.avif"],
+    images: [img("/images/services/western-ghats-3day-trek.avif", "Western Ghats 3-Day Trek")],
     highlights: [
       "Guided by certified naturalists",
       "All meals included",
@@ -23,7 +27,7 @@ export const services: Service[] = [
       "Learn the basics of rock climbing on a natural outdoor face under expert instruction. Harness, helmet, and chalk bag provided.",
     difficulty: "beginner",
     duration: "1 day",
-    images: ["/images/services/beginner-rock-climbing.jpg"],
+    images: [img("/images/services/beginner-rock-climbing.jpg", "Beginner Rock Climbing Day")],
     highlights: [
       "Certified climbing instructor",
       "All safety gear included",
@@ -38,7 +42,7 @@ export const services: Service[] = [
       "Cycle through Coorg's rolling coffee estates, spice plantations, and tribal villages on a curated 40 km route.",
     difficulty: "intermediate",
     duration: "1 day",
-    images: ["/images/services/coorg-cycling-tour.jpg"],
+    images: [img("/images/services/coorg-cycling-tour.jpg", "Coorg Coffee Estate Cycling Tour")],
     highlights: [
       "Hybrid bicycles provided",
       "Guided by a local naturalist",
@@ -53,7 +57,7 @@ export const services: Service[] = [
       "A challenging 7-day high-altitude trek reaching 4,200 m. Acclimatisation days built in, certified mountain guide, and satellite communication.",
     difficulty: "advanced",
     duration: "7 days / 6 nights",
-    images: ["/images/services/himalayan-base-camp-7day.jpg"],
+    images: [img("/images/services/himalayan-base-camp-7day.jpg", "Himalayan Base Camp 7-Day Expedition")],
     highlights: [
       "Certified high-altitude guide",
       "Acclimatisation protocol included",
@@ -68,7 +72,7 @@ export const services: Service[] = [
       "Grade 3–4 rapids on the Ganges with an experienced rafting guide. Includes safety briefing, all equipment, and riverside lunch.",
     difficulty: "intermediate",
     duration: "Half day",
-    images: ["/images/services/white-water-rafting-rishikesh.webp"],
+    images: [img("/images/services/white-water-rafting-rishikesh.webp", "White Water Rafting Rishikesh")],
     highlights: [
       "Grade 3–4 rapids",
       "All rafting gear provided",
@@ -83,7 +87,7 @@ export const services: Service[] = [
       "A hands-on astrophotography workshop at a dark-sky site. Learn long-exposure Milky Way photography with a professional photographer.",
     difficulty: "beginner",
     duration: "1 night",
-    images: ["/images/services/night-sky-photography-workshop.jpg"],
+    images: [img("/images/services/night-sky-photography-workshop.jpg", "Night Sky Photography Workshop")],
     highlights: [
       "Professional photographer guide",
       "Camera tripod provided",

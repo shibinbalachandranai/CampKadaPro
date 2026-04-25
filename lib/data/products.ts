@@ -1,8 +1,7 @@
-import type { Product } from "@/types";
+import type { Product, ImageAsset } from "@/types";
 
-// Helper — converts a Google Drive share link file ID to a direct image URL
-function gdrive(id: string): string {
-  return `https://lh3.googleusercontent.com/d/${id}`;
+function gdrive(id: string, alt = ""): ImageAsset {
+  return { url: `https://lh3.googleusercontent.com/d/${id}`, alt, width: 800, height: 800 };
 }
 
 export const products: Product[] = [

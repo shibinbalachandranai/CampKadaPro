@@ -1,11 +1,14 @@
-import { rentals } from "@/lib/data/rentals";
-import ItemCard from "@/components/shared/ItemCard";
-import SectionHeading from "@/components/shared/SectionHeading";
-import type { Metadata } from "next";
+import { getAllRentals } from "@/lib/data-access/rentals"
+import ItemCard from "@/components/shared/ItemCard"
+import SectionHeading from "@/components/shared/SectionHeading"
+import type { Metadata } from "next"
 
-export const metadata: Metadata = { title: "Rentals" };
+export const metadata: Metadata = { title: "Rentals" }
+export const revalidate = 300
 
-export default function RentalsPage() {
+export default async function RentalsPage() {
+  const rentals = await getAllRentals().catch(() => [])
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
       <SectionHeading
@@ -19,5 +22,5 @@ export default function RentalsPage() {
         ))}
       </div>
     </div>
-  );
+  )
 }

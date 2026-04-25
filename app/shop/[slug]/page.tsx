@@ -1,32 +1,39 @@
-import { notFound } from "next/navigation";
-import Image from "next/image";
-import { getProductBySlug, products } from "@/lib/data/products";
-import Badge from "@/components/shared/Badge";
-import EnquiryFormBase from "@/components/shared/EnquiryFormBase";
-import type { Metadata } from "next";
+import { notFound } from "next/navigation"
+import Image from "next/image"
+import { getProductBySlug, getAllProductSlugs } from "@/lib/data-access/products"
+import Badge from "@/components/shared/Badge"
+import EnquiryFormBase from "@/components/shared/EnquiryFormBase"
+import type { Metadata } from "next"
+
+export const dynamicParams = true
 
 export async function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  try {
+    const slugs = await getAllProductSlugs()
+    return slugs.map(slug => ({ slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const product = getProductBySlug(slug);
-  return { title: product?.name ?? "Product Not Found" };
+  const { slug } = await params
+  const product = await getProductBySlug(slug)
+  return { title: product?.name ?? "Product Not Found" }
 }
 
 export default async function ProductDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
 }) {
-  const { slug } = await params;
-  const product = getProductBySlug(slug);
-  if (!product) notFound();
+  const { slug } = await params
+  const product = await getProductBySlug(slug)
+  if (!product) notFound()
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
@@ -35,8 +42,8 @@ export default async function ProductDetailPage({
         <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-sand-light">
           {product.images[0] ? (
             <Image
-              src={product.images[0]}
-              alt={product.name}
+              src={product.images[0].url}
+              alt={product.images[0].alt || product.name}
               fill
               className="object-cover"
               priority
@@ -80,5 +87,5 @@ export default async function ProductDetailPage({
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,11 +1,14 @@
-import { services } from "@/lib/data/services";
-import ItemCard from "@/components/shared/ItemCard";
-import SectionHeading from "@/components/shared/SectionHeading";
-import type { Metadata } from "next";
+import { getAllServices } from "@/lib/data-access/services"
+import ItemCard from "@/components/shared/ItemCard"
+import SectionHeading from "@/components/shared/SectionHeading"
+import type { Metadata } from "next"
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = { title: "Services" }
+export const revalidate = 300
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getAllServices().catch(() => [])
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
       <SectionHeading
@@ -19,5 +22,5 @@ export default function ServicesPage() {
         ))}
       </div>
     </div>
-  );
+  )
 }

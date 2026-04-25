@@ -1,32 +1,39 @@
-import { notFound } from "next/navigation";
-import Image from "next/image";
-import { getRentalBySlug, rentals } from "@/lib/data/rentals";
-import Badge from "@/components/shared/Badge";
-import EnquiryFormBase from "@/components/shared/EnquiryFormBase";
-import type { Metadata } from "next";
+import { notFound } from "next/navigation"
+import Image from "next/image"
+import { getRentalBySlug, getAllRentalSlugs } from "@/lib/data-access/rentals"
+import Badge from "@/components/shared/Badge"
+import EnquiryFormBase from "@/components/shared/EnquiryFormBase"
+import type { Metadata } from "next"
+
+export const dynamicParams = true
 
 export async function generateStaticParams() {
-  return rentals.map((r) => ({ slug: r.slug }));
+  try {
+    const slugs = await getAllRentalSlugs()
+    return slugs.map(slug => ({ slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const rental = getRentalBySlug(slug);
-  return { title: rental?.name ?? "Rental Not Found" };
+  const { slug } = await params
+  const rental = await getRentalBySlug(slug)
+  return { title: rental?.name ?? "Rental Not Found" }
 }
 
 export default async function RentalDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
 }) {
-  const { slug } = await params;
-  const rental = getRentalBySlug(slug);
-  if (!rental) notFound();
+  const { slug } = await params
+  const rental = await getRentalBySlug(slug)
+  if (!rental) notFound()
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
@@ -34,7 +41,7 @@ export default async function RentalDetailPage({
         {/* Image */}
         <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-sand-light">
           {rental.images[0] ? (
-            <Image src={rental.images[0]} alt={rental.name} fill className="object-cover" priority />
+            <Image src={rental.images[0].url} alt={rental.images[0].alt || rental.name} fill className="object-cover" priority />
           ) : (
             <div className="flex h-full items-center justify-center text-sand">
               <svg className="h-24 w-24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -74,5 +81,5 @@ export default async function RentalDetailPage({
         </div>
       </div>
     </div>
-  );
+  )
 }

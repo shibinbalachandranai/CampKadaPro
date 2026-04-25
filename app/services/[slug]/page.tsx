@@ -1,32 +1,39 @@
-import { notFound } from "next/navigation";
-import Image from "next/image";
-import { getServiceBySlug, services } from "@/lib/data/services";
-import Badge from "@/components/shared/Badge";
-import EnquiryFormBase from "@/components/shared/EnquiryFormBase";
-import type { Metadata } from "next";
+import { notFound } from "next/navigation"
+import Image from "next/image"
+import { getServiceBySlug, getAllServiceSlugs } from "@/lib/data-access/services"
+import Badge from "@/components/shared/Badge"
+import EnquiryFormBase from "@/components/shared/EnquiryFormBase"
+import type { Metadata } from "next"
+
+export const dynamicParams = true
 
 export async function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  try {
+    const slugs = await getAllServiceSlugs()
+    return slugs.map(slug => ({ slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getServiceBySlug(slug);
-  return { title: service?.name ?? "Experience Not Found" };
+  const { slug } = await params
+  const service = await getServiceBySlug(slug)
+  return { title: service?.name ?? "Experience Not Found" }
 }
 
 export default async function ServiceDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>
 }) {
-  const { slug } = await params;
-  const service = getServiceBySlug(slug);
-  if (!service) notFound();
+  const { slug } = await params
+  const service = await getServiceBySlug(slug)
+  if (!service) notFound()
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
@@ -34,7 +41,7 @@ export default async function ServiceDetailPage({
         {/* Image */}
         <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-sand-light">
           {service.images[0] ? (
-            <Image src={service.images[0]} alt={service.name} fill className="object-cover" priority />
+            <Image src={service.images[0].url} alt={service.images[0].alt || service.name} fill className="object-cover" priority />
           ) : (
             <div className="flex h-full items-center justify-center text-sand">
               <svg className="h-24 w-24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -81,5 +88,5 @@ export default async function ServiceDetailPage({
         </div>
       </div>
     </div>
-  );
+  )
 }

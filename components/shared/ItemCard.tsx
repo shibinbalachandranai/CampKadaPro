@@ -22,8 +22,8 @@ export default function ItemCard({ variant, item }: ItemCardProps) {
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand-light">
         {item.images[0] ? (
           <Image
-            src={item.images[0]}
-            alt={item.name}
+            src={item.images[0].url}
+            alt={item.images[0].alt || item.name}
             fill
             className="object-cover transition duration-300 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
